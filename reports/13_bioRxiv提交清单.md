@@ -13,7 +13,7 @@
 | Subject area | Bioinformatics |
 | Type | New Results |
 | License | CC-BY 4.0 |
-| DOI of related data | 【Zenodo 上传后填】 |
+| DOI of related data | 10.5281/zenodo.25455801 |
 
 ## 二、作者（按顺序，标记共同一作与通讯）
 
