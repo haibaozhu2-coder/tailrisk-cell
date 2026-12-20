@@ -1,0 +1,15 @@
+﻿metric,value
+gwps_PPRC1_n_cells,262
+gwps_PPRC1_severe_rate95,0.5611
+gwps_ctrl_rate95,0.05
+shared_modules,294
+spearman_d_profile,0.4275
+spearman_p,1.7072914006133166e-14
+d_translation_essential,-2.62885
+d_translation_gwps,-2.4165152311325073
+d_apoptosis_essential,0.0801
+d_apoptosis_gwps,0.35507044196128845
+d_dna_damage_repair_essential,0.1223
+d_dna_damage_repair_gwps,0.12584711611270905
+d_mitotic_segregation_essential,0.1021
+d_mitotic_segregation_gwps,0.16322079300880432

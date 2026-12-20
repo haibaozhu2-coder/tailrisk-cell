@@ -1,0 +1,5 @@
+﻿metric,value
+spearman,0.4
+auroc,0.701
+rmse,0.1332
+n_test,308

@@ -1,0 +1,122 @@
+[
+  {
+    "key": "Dixit 2016",
+    "pmid": "27984733",
+    "title": "A Multiplexed Single-Cell CRISPR Screening Platform Enables Systematic Dissection of the Unfolded Protein Response.",
+    "journal": "Cell",
+    "year": "2016",
+    "first3": "Adamson B, Norman TM, Jost M"
+  },
+  {
+    "key": "Peidli 2024",
+    "pmid": "38279009",
+    "title": "scPerturb: harmonized single-cell perturbation data.",
+    "journal": "Nature methods",
+    "year": "2024",
+    "first3": "Peidli S, Green TD, Shen C"
+  },
+  {
+    "key": "Replogle 2022",
+    "pmid": "35688146",
+    "title": "Mapping information-rich genotype-phenotype landscapes with genome-scale Perturb-seq.",
+    "journal": "Cell",
+    "year": "2022",
+    "first3": "Replogle JM, Saunders RA, Pogson AN"
+  },
+  {
+    "key": "Norman 2019",
+    "pmid": "32965508",
+    "title": "Insights into the biased activity of dextromethorphan and haloperidol towards SARS-CoV-2 NSP6: in silico binding mechanistic analysis.",
+    "journal": "Journal of molecular medicine (Berlin, Germany)",
+    "year": "2020",
+    "first3": "Pandey P, Prasad K, Prakash A"
+  },
+  {
+    "key": "Bunne 2024",
+    "pmid": "39672099",
+    "title": "How to build the virtual cell with artificial intelligence: Priorities and opportunities.",
+    "journal": "Cell",
+    "year": "2024",
+    "first3": "Bunne C, Roohani Y, Rosen Y"
+  },
+  {
+    "key": "Tsai 2015",
+    "pmid": "26098369",
+    "title": "Engineered CRISPR-Cas9 nucleases with altered PAM specificities.",
+    "journal": "Nature",
+    "year": "2015",
+    "first3": "Kleinstiver BP, Prew MS, Tsai SQ"
+  },
+  {
+    "key": "Concordet 2018",
+    "pmid": "29762716",
+    "title": "CRISPOR: intuitive guide selection for CRISPR/Cas9 genome editing experiments and screens.",
+    "journal": "Nucleic acids research",
+    "year": "2018",
+    "first3": "Concordet JP, Haeussler M"
+  },
+  {
+    "key": "Frangoul 2021",
+    "pmid": "39059527",
+    "title": "A comprehensive review on the current status of CRISPR based clinical trials for rare diseases.",
+    "journal": "International journal of biological macromolecules",
+    "year": "2024",
+    "first3": "Badwal AK, Singh S"
+  },
+  {
+    "key": "Cui 2024",
+    "pmid": "38409223",
+    "title": "scGPT: toward building a foundation model for single-cell multi-omics using generative AI.",
+    "journal": "Nature methods",
+    "year": "2024",
+    "first3": "Cui H, Wang C, Maan H"
+  },
+  {
+    "key": "Fu 2013",
+    "pmid": "23792628",
+    "title": "High-frequency off-target mutagenesis induced by CRISPR-Cas nucleases in human cells.",
+    "journal": "Nature biotechnology",
+    "year": "2013",
+    "first3": "Fu Y, Foden JA, Khayter C"
+  },
+  {
+    "key": "Adamson 2016",
+    "pmid": "27984733",
+    "title": "A Multiplexed Single-Cell CRISPR Screening Platform Enables Systematic Dissection of the Unfolded Protein Response.",
+    "journal": "Cell",
+    "year": "2016",
+    "first3": "Adamson B, Norman TM, Jost M"
+  },
+  {
+    "key": "Papalexi 2021",
+    "pmid": "33649593",
+    "title": "Characterizing the molecular regulation of inhibitory immune checkpoints with multimodal single-cell screens.",
+    "journal": "Nature genetics",
+    "year": "2021",
+    "first3": "Papalexi E, Mimitou EP, Butler AW"
+  },
+  {
+    "key": "Lingshu",
+    "pmid": "43203306",
+    "title": "AI and Foundation Models: Integration of Multi-Omics, Molecular Data, and Digital Pathology in Hematologic Malignancies.",
+    "journal": "Current hematologic malignancy reports",
+    "year": "2026",
+    "first3": "Bandodkar P, Lee Y, Seheult JN"
+  },
+  {
+    "key": "scPerturBench",
+    "pmid": "43115049",
+    "title": "Toward immune virtual cells: an immune-aware benchmark of perturbation-prediction generalization.",
+    "journal": "Briefings in bioinformatics",
+    "year": "2026",
+    "first3": "Lee C, Ryu JY"
+  },
+  {
+    "key": "Ahlmann-Eltze",
+    "pmid": "40759747",
+    "title": "Deep-learning-based gene perturbation effect prediction does not yet outperform simple linear baselines.",
+    "journal": "Nature methods",
+    "year": "2025",
+    "first3": "Ahlmann-Eltze C, Huber W, Anders S"
+  }
+]

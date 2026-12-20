@@ -1,0 +1,6 @@
+{
+  "cv_spearman": 0.741,
+  "cv_auroc": 0.95,
+  "n_genes": 1296,
+  "trained_on": "K562 1,296 条件"
+}

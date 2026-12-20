@@ -1,0 +1,24 @@
+# 原始数据与本地大文件
+data/
+data_sim/
+*.h5ad
+*.fa.gz
+*.gtf.gz
+*.gmt
+
+# 大型可再生成数组
+results/*.npz
+results/percell_scores.npz
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# 临时与系统文件
+~$*
+*.log
+_chk*
+_smoke*
+github_repo/
+zenodo_package/

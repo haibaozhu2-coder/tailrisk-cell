@@ -1,0 +1,7 @@
+﻿dataset,system,lab,n_cells,n_cond,ctrl_rate95,n_tail_excess,note
+K562 essential (Replogle 2022),K562 CRISPRi,Replogle/Weissman,310385,1299,0.05,550,主图谱；71 hidden-risk（SAC/动粒富集 p=4.2e-6）
+RPE1 essential (Replogle 2022),RPE1 CRISPRi,Replogle/Weissman,90168,426,nan,0,9 hidden-risk（跨细胞系复现）
+Papalexi 2021 eccite-seq,K562 IFN-γ CRISPRi,Satija,20729,24,nan,nan,现象复现；镜像签名=周期构成解释
+Frangieh 2021 mosaic,黑色素瘤 Cas9 镶嵌,Broad,218331,222,0.0501,101,组内 edited/ctrl 尾强比（组间基因级传递 n.s.）
+Adamson 2016 10X005 UPR,K562 CRISPRi,Adamson/Weissman,14993,18,0.0504,10,7 条件全部无尾部过剩（特异性）
+Dixit 2016 Perturb-Seq,K562 CRISPRi,Regev,48763,10,0.0516,0,10 TF 全部无尾部过剩（特异性）

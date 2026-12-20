@@ -1,0 +1,16 @@
+﻿key,sgRNA,spacer,source,guide_seq_ot,n_sites5,n_sites3,n_sites0,seq_lab,n_mean_hits,max_nDEG,mean_lab,n_tail_hits,max_rate95,tail_lab,exp_label,exp_evidence,pmid
+bcl11a,BCL11A enhancer,CTAACAGTTGCTTTTATCAC,Frangoul 2021 NEJM,,1370,7,1,低,0,0,低,0,—,低,低损伤,"223 候选位点高覆盖深测(15,188×)无脱靶编辑(≥0.2%阈值)；临床输血独立",33283989
+vegfa_t1,VEGFA site 1,GGGTGGGGGGAGTTTGCTCC,Fu 2013 Nat Biotechnol,21,2666,41,1,中,0,0,低,0,—,低,严重(高频脱靶突变),"OT1-3(IGDCC3) 25.7%/OT1-4 9.2%/OT1-11 17.1%(U2OS,T7EI)",23792628
+vegfa_t2,VEGFA site 2,GACCCCCTCCACCCCGCCTCC,Fu 2013 Nat Biotechnol,151,2191,11,2,中,0,0,低,0,—,低,严重(脱靶≥在靶),"OT2-24 62.8% 高于在靶 50.2%(U2OS,T7EI)",23792628
+vegfa_t3,VEGFA site 3,GGTGAGTGAGTGTGTGCGTG,Fu 2013 Nat Biotechnol,59,20372,412,1,高,1,707,中,1,35.6%,中,严重(脱靶入基因),MAX 外显子脱靶 8.9%(Fu 2013 数据再分析)；GUIDE-seq 59 位点,23792628
+emx1,EMX1,GAGTCCGAGCAGAAGAAGAA,Fu 2013 / Cong 2013,15,2680,21,2,中,0,0,低,0,—,低,中(经典验证脱靶),OT-1 chr5:45359067(2mm) 多实验室验证；GUIDE-seq 15 位点,23792628
+fancf,FANCF,GGAATCCCTTCTGCAGCACC,Fu 2013 / Tsai 2015,8,1863,22,1,中,0,0,低,0,—,低,低损伤,GUIDE-seq 8 个低 reads 位点；无高置信脱靶,25751056
+rnf2,RNF2,GTCATCTTAGTCATTACCTG,Fu 2013 / Tsai 2015,0,1127,8,1,低,0,0,低,0,—,低,低损伤,GUIDE-seq 表中仅 on-target 行(0 可定位脱靶),25751056
+heksite4,HEK site 4,GGCACTGCGGCTGGAGGTGG,Kleinstiver 2016 / Vakulskas 2018,133,6446,104,1,高,1,1011,中,1,20.0%,中,中(多脱靶位点),GUIDE-seq 133 位点；高保真 Cas9 特异性比较基准,25751056
+eys,EYS ex34 等位特异,GTGTGTCTTTCTTCTGTACTG,Zuccaro 2020 Cell,,937,8,0,低,0,20,低,0,8.2%,低,严重(染色体丢失),人类胚胎 Cas9 切割致 MMEJ→6 号染色体臂/整条丢失,33125898
+hek293_sgrna1,HEK293_sgRNA1,GGGAAAGACCCAGCATCCGT,Tsai 2015,9,998,13,1,中,0,0,低,0,—,低,中(9 个 GUIDE-seq 位点),Table S4 实测 9 位点,25751056
+hek293_sgrna2,HEK293_sgRNA2,GAACACAAAGCATAGACTGC,Tsai 2015,2,1699,14,1,中,1,429,中,1,24.2%,中,中(2 个 GUIDE-seq 位点),Table S4 实测 2 位点,25751056
+hek293_sgrna3,HEK293_sgRNA3,GGCCCAGACTGAGCACGTGA,Tsai 2015,5,1231,11,1,中,0,0,低,0,—,低,中(5 个 GUIDE-seq 位点),Table S4 实测 5 位点,25751056
+tru_emx1,tru_EMX1 (18nt),GTCCGAGCAGAAGAAGAA,Fu 2014 Nat Biotechnol,3,16774,175,2,高,0,0,低,0,—,低,低损伤,"截短 guide 脱靶突变最高降 5,000×；GUIDE-seq 3 位点",24463574
+tru_vegfa1,tru_VEGFA_site1 (18nt),GTGGGGGGAGTTTGCTCC,Fu 2014 Nat Biotechnol,10,14193,169,1,高,0,17,低,0,5.0%,低,低损伤,"截短 guide 脱靶突变最高降 5,000×；GUIDE-seq 10 位点",24463574
+tru_vegfa3,tru_VEGFA_site3 (18nt),GAGTGAGTGTGTGCGTG,Fu 2014 Nat Biotechnol,16,97357,7825,1,高,9,958,高,9,35.6%,高,低损伤,"截短 guide 脱靶突变最高降 5,000×；GUIDE-seq 16 位点",24463574
