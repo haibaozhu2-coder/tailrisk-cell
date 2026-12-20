@@ -67,7 +67,7 @@ fifteen-sgRNA benchmark and gene lookup, backed by `product/demo_bundle.zip`.
 
 ## Citation
 
-[To be completed with the bioRxiv/journal DOI]
+Zhu H, Cai W, et al. Tail-risk statistics from single-cell perturbation atlases: a phenotypic safety readout for sgRNAs. (bioRxiv/journal DOI to be added)
 
 ## License
 

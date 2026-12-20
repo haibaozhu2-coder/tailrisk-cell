@@ -93,7 +93,7 @@ In summary, average (mean) safety is not equivalent to safety. DNA-level assays 
 
 **Fifteen-sgRNA benchmark.** Panel spacers were taken verbatim from the publications (Fu 2013 [12], Fu 2014 [19], Tsai 2015 Table S4 [7], Frangoul 2021 [8], Zuccaro 2020 [20]); experimental labels (low-risk / identified off-targets / measured consequences) were fixed from the literature before running the tool, and GUIDE-seq site counts were computed from Tsai 2015 Table S4 rows re-mapped to hg38. Prediction columns: sequence = sites ≤3 mismatches; mean-risk = ≤3-mismatch sites whose mapped gene has n_DEG ≥ 100; tail-risk = ≤3-mismatch sites whose mapped gene carries a tail-high tier. Known boundaries are reported: truncated 18-nt guides are scored under full-length energetics (sequence similarity over-predicts relative to their measured cleavage reduction [19]); the EYS guide is allele-specific, and its on-target site is absent from the WT reference by design.
 
-**Code and data availability.** Atlas tables, query service, warning-report tool and pipeline scripts are released with this manuscript (repository URL at submission); the raw single-cell data are available from refs. 2,3 and GEO.
+**Code and data availability.** Atlas tables, query service, warning-report tool and pipeline scripts are released at https://github.com/haibaozhu2-coder/tailrisk-cell; the raw single-cell data are available from refs. 2,3 and GEO.
 
 ## Acknowledgements
 

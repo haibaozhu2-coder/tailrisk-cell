@@ -143,7 +143,7 @@ A high warning is a **ranking and mechanistic lead, not a regulatory safety conc
 The complete pipeline (genome-wide ≤5-mismatch scan, strict NGG, both strands, against hg38; gene mapping; dual-track profiles) takes 10–15 min per spacer and needs the 1 GB reference genome, so it runs locally rather than in this demo notebook:
 
 ```bash
-git clone https://github.com/REPLACE_WITH_REPO_ORG/tailrisk-cell.git   # ← after repository release
+git clone https://github.com/haibaozhu2-coder/tailrisk-cell.git   # ← after repository release
 cd tailrisk-cell
 # one-time: download hg38_noalt.fa.gz and gencode.v47.basic.annotation.gtf.gz
 python -X utf8 src/s75_warning_report.py --spacer GGTGAGTGAGTGTGTGCGTG
