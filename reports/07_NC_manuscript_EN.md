@@ -51,7 +51,7 @@ We joined the phenotypic readout with sequence-level off-target prediction: an i
 
 ### The TailRisk-Atlas
 
-All measurements, lists, signatures and replication tables are released as a dual-track atlas (tail_atlas.csv; one row per gene: mean-dimension n_DEG, severe-cell fractions rate95/99, tail strength, mean damage-pathway count, power tier, hidden-risk flag; Table S1; Fig. 7), distributed as downloadable tables with a dedicated data DOI (Zenodo), accompanied by the query service and the warning-report tool (markdown/JSON output), with all pipeline scripts released on GitHub. The atlas is a risk-ranking and mechanistic resource, not a regulatory safety conclusion.
+All measurements, lists, signatures and replication tables are released as a dual-track atlas (tail_atlas.csv; one row per gene: mean-dimension n_DEG, severe-cell fractions rate95/99, tail strength, mean damage-pathway count, power tier, hidden-risk flag; Table S1; Fig. 7), distributed as downloadable tables at Zenodo, DOI 10.5281/zenodo.25455801, accompanied by the query service and the warning-report tool (markdown/JSON output), with all pipeline scripts released on GitHub. The atlas is a risk-ranking and mechanistic resource, not a regulatory safety conclusion.
 
 ## Discussion
 
@@ -108,7 +108,7 @@ The authors declare no competing interests.
 
 ## Data availability
 
-All atlas tables, the query service, the warning-report tool and the analysis pipeline are available at https://github.com/haibaozhu2-coder/tailrisk-cell and as part of the Supplementary Information. The raw single-cell data underlying this study are publicly available: Replogle 2022 (Dataverse doi:10.7910/DVN/21LKWG; ref. 3), Papalexi 2021 (GEO GSE153056; ref. 15), and Norman 2019 (ref. 4).
+All atlas tables, the query service, the warning-report tool and the analysis pipeline are available at https://github.com/haibaozhu2-coder/tailrisk-cell, and the atlas data are deposited at Zenodo, DOI 10.5281/zenodo.25455801 and as part of the Supplementary Information. The raw single-cell data underlying this study are publicly available: Replogle 2022 (Dataverse doi:10.7910/DVN/21LKWG; ref. 3), Papalexi 2021 (GEO GSE153056; ref. 15), and Norman 2019 (ref. 4).
 
 ## Code availability
 

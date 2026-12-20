@@ -59,7 +59,7 @@ fifteen-sgRNA benchmark and gene lookup, backed by `product/demo_bundle.zip`.
 
 ## Data
 
-- Dual-track atlas and all result tables: Zenodo DOI (set at release).
+- Dual-track atlas and all result tables: Zenodo DOI 10.5281/zenodo.25455801.
 - Raw single-cell data: Replogle 2022 (Dataverse doi:10.7910/DVN/21LKWG),
   Papalexi 2021 (GEO GSE153056), Norman 2019, Adamson 2016 / Dixit 2016
   (scPerturb harmonized h5ad, Zenodo record 7041849), Frangieh 2021

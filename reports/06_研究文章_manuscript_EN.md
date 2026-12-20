@@ -51,7 +51,7 @@ We joined the phenotypic readout with sequence-level off-target prediction: an i
 
 ### The TailRisk-Atlas
 
-All measurements, lists, signatures and replication tables are released as a dual-track atlas (tail_atlas.csv; one row per gene: mean-dimension n_DEG, severe-cell fractions rate95/99, tail strength, mean damage-pathway count, power tier, hidden-risk flag; Table S1; Fig. 7), distributed as downloadable tables with a dedicated data DOI (Zenodo), accompanied by the query service and the warning-report tool (markdown/JSON output), with all pipeline scripts released on GitHub. The atlas is a risk-ranking and mechanistic resource, not a regulatory safety conclusion.
+All measurements, lists, signatures and replication tables are released as a dual-track atlas (tail_atlas.csv; one row per gene: mean-dimension n_DEG, severe-cell fractions rate95/99, tail strength, mean damage-pathway count, power tier, hidden-risk flag; Table S1; Fig. 7), distributed as downloadable tables at Zenodo, DOI 10.5281/zenodo.25455801, accompanied by the query service and the warning-report tool (markdown/JSON output), with all pipeline scripts released on GitHub. The atlas is a risk-ranking and mechanistic resource, not a regulatory safety conclusion.
 
 ## Discussion
 
