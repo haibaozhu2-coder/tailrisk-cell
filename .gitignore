@@ -22,3 +22,6 @@ _chk*
 _smoke*
 github_repo/
 zenodo_package/
+
+# nc_tailrisk 工作区（NC 重构分析，最终交付物另行择选入库）
+nc_tailrisk/
