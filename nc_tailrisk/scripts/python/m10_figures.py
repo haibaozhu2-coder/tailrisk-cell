@@ -35,36 +35,54 @@ C_GRAY = "#8c8c8c"
 C_GRID = "#d9d9d9"
 
 
-def _check_overlaps(fig, name, thresh=0.35):
-    """Same-axes pairwise Text bbox overlap check (legend texts excluded)."""
+def _check_overlaps(fig, name, thresh=0.15):
+    """Deep overlap check (after draw): same-axes text-text at 0.15, plus
+    text-vs-data collisions (scatter/bar/errorbar extents)."""
+    fig.canvas.draw()
     ren = fig.canvas.get_renderer()
-    per_ax = {}
+    bad = []
     for ax in fig.axes:
         items = list(ax.texts) + [ax.title] + list(ax.get_xticklabels()) + \
             list(ax.get_yticklabels())
+        bbs = []
         for txt in items:
             try:
                 bb = txt.get_window_extent(renderer=ren)
             except Exception:
                 continue
             if bb.width > 0 and bb.height > 0 and txt.get_text().strip():
-                per_ax.setdefault(id(ax), []).append((txt.get_text()[:30], bb))
-    bad = []
-    for items in per_ax.values():
-        for i in range(len(items)):
-            for j in range(i + 1, len(items)):
-                a, b = items[i][1], items[j][1]
+                bbs.append((txt.get_text()[:30], bb))
+        for i in range(len(bbs)):
+            for j in range(i + 1, len(bbs)):
+                a, b = bbs[i][1], bbs[j][1]
                 ix = min(a.x1, b.x1) - max(a.x0, b.x0)
                 iy = min(a.y1, b.y1) - max(a.y0, b.y0)
                 if ix > 0 and iy > 0:
                     ov = ix * iy / min(a.width * a.height,
                                        b.width * b.height)
                     if ov > thresh:
-                        bad.append((items[i][0], items[j][0], round(ov, 2)))
+                        bad.append(("txt", bbs[i][0], bbs[j][0], round(ov, 2)))
+        # 文本 vs 数据图元（离散图元的 display bbox）
+        for kind in ("collections", "patches", "lines"):
+            arts = getattr(ax, kind)
+            for art in arts:
+                try:
+                    bb = art.get_window_extent(renderer=ren)
+                except Exception:
+                    continue
+                if bb.width == 0 and bb.height == 0:
+                    continue
+                for label, tb in bbs:
+                    ix = min(tb.x1, bb.x1) - max(tb.x0, bb.x0)
+                    iy = min(tb.y1, bb.y1) - max(tb.y0, bb.y0)
+                    if ix > 1 and iy > 1:
+                        ov = ix * iy / (tb.width * tb.height + 1e-9)
+                        if ov > 0.30:
+                            bad.append((kind, label, round(ov, 2)))
     if bad:
-        print("[overlap] %s: %d pairs" % (name, len(bad)))
-        for x in bad[:12]:
-            print("   %r <-> %r (%.2f)" % x)
+        print("[overlap] %s: %d items" % (name, len(bad)))
+        for x in bad[:14]:
+            print("   %s" % (x,))
     else:
         print("[overlap] %s: clean" % name)
 
@@ -454,7 +472,9 @@ def fig6():
     ax = axes[0, 0]
     ax.bar(range(len(rv)), rv["spearman"], color=[C_BLUE] * len(rv))
     ax.set_xticks(range(len(rv)))
-    ax.set_xticklabels([r.replace("_", "\n") for r in rv["level"]], fontsize=7)
+    ax.set_xticklabels([r.replace("_", " ") for r in rv["level"]], fontsize=6.5,
+                       rotation=90)
+    fig.subplots_adjust(bottom=0.22)
     ax.set_ylabel("Spearman")
     ax.set_title("a. Four-level independent validation", loc="left")
     src(rv, "Fig6", "a_levels")
