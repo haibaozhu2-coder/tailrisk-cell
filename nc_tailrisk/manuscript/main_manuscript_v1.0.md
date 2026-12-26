@@ -105,7 +105,7 @@ E1 direct measured; E2 independent experiment/guide support; E3 measured-mean re
 Analysis plan locked 2026-12-26 (analysis_plan.yaml); seeds 42; environments pinned (env_gpu_vcell_pip_freeze.txt, env_local_win_pip_freeze.txt); scripts nc_tailrisk/scripts/ and workflows in nc_tailrisk/; all downstream tables re-derived on GPU (vcell env: Python 3.10.22, numpy 2.2.6, anndata 0.11.4) and diffed against released tables (Gate 0 report).
 
 ## Data availability
-Risk atlas, uncertainty tables, evidence schema and example reports are released with this manuscript and deposited at Zenodo (DOI 10.5281/zenodo.25455801, v1.1). Raw data: Replogle 2022 (Dataverse doi:10.7910/DVN/21LKWG), Papalexi 2021 (GSE153056), Norman 2019, scPerturb (Zenodo 7041849), Frangieh 2021 (SCP1064).
+A preprint is available at bioRxiv (DOI 10.64898/2026.12.20.775628). Risk atlas, uncertainty tables, evidence schema and example reports are released with this manuscript and deposited at Zenodo (DOI 10.5281/zenodo.25455801, v1.1). Raw data: Replogle 2022 (Dataverse doi:10.7910/DVN/21LKWG), Papalexi 2021 (GSE153056), Norman 2019, scPerturb (Zenodo 7041849), Frangieh 2021 (SCP1064).
 
 ## Code availability
 Pipeline (Modules 01–09), atlas, query service and warning-report tool: github.com/haibaozhu2-coder/tailrisk-cell.

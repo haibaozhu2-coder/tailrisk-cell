@@ -35,7 +35,42 @@ C_GRAY = "#8c8c8c"
 C_GRID = "#d9d9d9"
 
 
+def _check_overlaps(fig, name, thresh=0.35):
+    """Same-axes pairwise Text bbox overlap check (legend texts excluded)."""
+    ren = fig.canvas.get_renderer()
+    per_ax = {}
+    for ax in fig.axes:
+        items = list(ax.texts) + [ax.title] + list(ax.get_xticklabels()) + \
+            list(ax.get_yticklabels())
+        for txt in items:
+            try:
+                bb = txt.get_window_extent(renderer=ren)
+            except Exception:
+                continue
+            if bb.width > 0 and bb.height > 0 and txt.get_text().strip():
+                per_ax.setdefault(id(ax), []).append((txt.get_text()[:30], bb))
+    bad = []
+    for items in per_ax.values():
+        for i in range(len(items)):
+            for j in range(i + 1, len(items)):
+                a, b = items[i][1], items[j][1]
+                ix = min(a.x1, b.x1) - max(a.x0, b.x0)
+                iy = min(a.y1, b.y1) - max(a.y0, b.y0)
+                if ix > 0 and iy > 0:
+                    ov = ix * iy / min(a.width * a.height,
+                                       b.width * b.height)
+                    if ov > thresh:
+                        bad.append((items[i][0], items[j][0], round(ov, 2)))
+    if bad:
+        print("[overlap] %s: %d pairs" % (name, len(bad)))
+        for x in bad[:12]:
+            print("   %r <-> %r (%.2f)" % x)
+    else:
+        print("[overlap] %s: clean" % name)
+
+
 def save(fig, name, panels):
+    _check_overlaps(fig, name)
     for ext in ("png", "pdf", "svg"):
         fig.savefig(os.path.join(FIG, "%s.%s" % (name, ext)),
                     dpi=300 if ext == "png" else None, bbox_inches="tight")
@@ -134,7 +169,7 @@ def fig1():
     ax.hist(pp, bins=60, density=True, alpha=0.8, color=C_RED,
             label="PPRC1 (n=%d)" % len(pp))
     ax.axvline(thr95, ls="--", c="k", lw=1)
-    ax.annotate("65.6% > thr95", xy=(thr95, 0.5), xytext=(thr95 + 4, 0.52),
+    ax.annotate("65.6% > thr95", xy=(thr95, 0.05), xytext=(thr95 + 6, 0.10),
                 fontsize=8)
     ax.set_xlim(0, 30)
     ax.set_xlabel("max|pathway z|")
@@ -151,7 +186,7 @@ def fig1():
     ax.set_xlabel("cells per perturbation")
     ax.set_ylabel("MDE (fold over control rate)")
     ax.set_title("d. Detectable tail excess (80% power)", loc="left")
-    ax.annotate("n=100: 2.25x", xy=(100, 2.25), xytext=(180, 2.5),
+    ax.annotate("n=100: 2.25x", xy=(100, 2.25), xytext=(170, 2.95),
                 fontsize=8, arrowprops=dict(arrowstyle="->", lw=0.7))
     src(pw, "Fig1", "d_power")
     save(fig, "Fig1", "a-d")
@@ -216,8 +251,10 @@ def fig2():
     names = [s.split("_")[-1][:24].replace("_", " ") for s in enr["set"]]
     ax.barh(names, np.log10(enr["OR"]), color=C_BLUE)
     for i, (p, f) in enumerate(zip(enr["p"], enr["BH_FDR"])):
-        ax.text(np.log10(enr.iloc[i]["OR"]) + 0.03, i,
-                "FDR=%.3f" % f, va="center", fontsize=7)
+        ax.text(np.log10(enr.iloc[i]["OR"]) + 0.05, i,
+                "FDR=%.3f" % f, va="center", fontsize=6.5,
+                bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none",
+                          alpha=0.7))
     ax.set_xlabel("log10 odds ratio")
     ax.set_title("d. Enrichment (FDR<0.1, background 1,299)", loc="left")
     src(enr, "Fig2", "d_enrichment")
@@ -260,12 +297,15 @@ def fig3():
         "Fig3", "c_tf")
     # d) 不良状态类热图（top 20 隐藏基因 × 7 类）
     adv = pd.read_csv(m03("adverse_state_atlas.tsv")).set_index("condition")
+    adv = adv.drop(columns=["n_severe"] if "n_severe" in adv.columns else [])
     adv = adv.head(20)
     ax = axes[1, 1]
     im = ax.imshow(adv.values, cmap="RdBu_r", vmin=-1.5, vmax=1.5, aspect="auto")
     ax.set_xticks(range(len(adv.columns)))
-    ax.set_xticklabels([c.replace("_", "\n") for c in adv.columns],
-                       fontsize=6.5)
+    ax.set_xticklabels(["apoptosis", "DNA damage", "spindle/\nkineto.",
+                       "proteo.\nstasis", "mito-\nchondria", "prolif.\narrest", "ISR"],
+                       fontsize=6, rotation=60, ha="right")
+    fig.subplots_adjust(bottom=0.24)
     ax.set_yticks(range(len(adv.index)))
     ax.set_yticklabels(adv.index, fontsize=7)
     plt.colorbar(im, ax=ax, fraction=0.04)
@@ -281,8 +321,12 @@ def fig4():
     ax = axes[0, 0]
     ax.bar(range(len(ds)), ds.n_hidden_2x, color=C_BLUE)
     ax.set_xticks(range(len(ds)))
-    ax.set_xticklabels([d.split("_")[0] for d in ds.dataset], fontsize=7,
-                       rotation=25)
+    short = {"K562_essential": "K562-ess", "K562_gwps": "K562-gwps",
+             "Norman2019": "Norman", "Papalexi2021": "Papalexi",
+             "Adamson2016_growth": "Adamson", "Dixit2016": "Dixit"}
+    ax.set_xticklabels([short.get(d, d) for d in ds.dataset], fontsize=7,
+                       rotation=90)
+    fig.subplots_adjust(bottom=0.20)
     ax.set_ylabel("# tail-heavy conditions (2x + z>=2)")
     ax.set_title("a. Phenomenon replicates across datasets", loc="left")
     src(ds, "Fig4", "a_datasets")
@@ -337,14 +381,15 @@ def fig4():
 
 
 def fig5():
-    fig, axes = plt.subplots(2, 2, figsize=(7.4, 6.4))
+    fig, axes = plt.subplots(2, 2, figsize=(7.6, 7.6))
+    fig.subplots_adjust(left=0.24, right=0.97, top=0.93, bottom=0.07, hspace=0.40, wspace=0.32)
     # a) 20 臂 Spearman 条形 + CI
     mc = pd.read_csv(m05("model_comparison.tsv"))
-    order = ["global_mean", "random_knn", "expr_ridge", "scGPT嵌入", "GEARS嵌入",
-             "Lingshu嵌入", "条件嵌入", "GO_knn", "scGPT嵌入+检索",
-             "Lingshu嵌入+检索", "GEARS嵌入+检索", "kNN_retrieval", "MLP",
-             "scGPT+LFC+检索", "条件嵌入+LFC+检索", "Lingshu+LFC+检索", "Ridge",
-             "GNN+retrieval", "GEARS+LFC+检索"]
+    order = ["global_mean", "random_knn", "expr_ridge", "scGPT-emb", "GEARS-emb",
+             "Lingshu-emb", "cond-emb", "GO_knn", "scGPT+retr",
+             "Lingshu+retr", "GEARS+retr", "kNN_retrieval", "MLP",
+             "scGPT+LFC+retr", "cond+LFC+retr", "Lingshu+LFC+retr", "Ridge",
+             "GNN+retrieval", "GEARS+LFC+retr"]
     mc = mc.set_index("arm").loc[[o for o in order if o in mc.index]].reset_index()
     y = np.arange(len(mc))[::-1]
     ax = axes[0, 0]
@@ -358,7 +403,7 @@ def fig5():
                                         mc["Spearman_CI"].str.split("-").str[1].astype(float))):
         ax.plot([lo, hi], [y[i], y[i]], c="k", lw=1)
     ax.set_yticks(y)
-    ax.set_yticklabels(mc["arm"], fontsize=6.5)
+    ax.set_yticklabels(mc["arm"], fontsize=7)
     ax.set_xlabel("Spearman (held-out)")
     ax.set_title("a. Unified comparison (20 arms, 95% CI)", loc="left")
     src(mc, "Fig5", "a_comparison")
@@ -374,7 +419,7 @@ def fig5():
         ax.plot([(lo + hi) / 2], [y2[i]], "o", ms=4, c=C_BLUE if lo > 0 else C_GRAY)
     ax.axvline(0, ls="--", c="k", lw=0.8)
     ax.set_yticks(y2)
-    ax.set_yticklabels(rows["arm"], fontsize=6.5)
+    ax.set_yticklabels(rows["arm"], fontsize=7)
     ax.set_xlabel("delta Spearman vs kNN retrieval")
     ax.set_title("b. Pretrained models add no increment", loc="left")
     src(rows, "Fig5", "b_delta")
@@ -391,7 +436,7 @@ def fig5():
         src(ss, "Fig5", "c_substitution")
     # d) GO 先验 vs 预训练嵌入
     ax = axes[1, 1]
-    arms = ["GO_knn", "Lingshu嵌入", "scGPT嵌入", "GEARS嵌入", "条件嵌入",
+    arms = ["GO_knn", "Lingshu-emb", "scGPT-emb", "GEARS-emb", "cond-emb",
             "random_knn"]
     vals = mc[mc["arm"].isin(arms)]
     ax.bar(range(len(vals)), vals["Spearman"], color=C_BLUE)
@@ -514,7 +559,9 @@ def fig8():
                 c=C_BLUE if r.dAUROC_lo > 0 else C_GRAY)
     ax.axvline(0, ls="--", c="k", lw=0.8)
     ax.set_yticks(y)
-    ax.set_yticklabels([labels[l] for l in labels])
+    ax.set_yticklabels(["apoptosis/\nstress", "CIN-high",
+                       "sick-cell\n(UMI-low)"], fontsize=7.5)
+    ax.tick_params(axis="y", labelsize=7.5, pad=1)
     ax.set_xlabel("delta AUROC (M4 vs M2)")
     ax.set_title("b. Tail adds value on apoptosis phenotype", loc="left")
     src(nri, "Fig8", "b_delta")
