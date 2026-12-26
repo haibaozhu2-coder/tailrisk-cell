@@ -1,0 +1,45 @@
+script	stage/role	inputs	outputs	env	runtime_est	status
+src/s61_tail_stageA.py	Module 01 core: per-cell scoring (log1p CP10K; control mean/sd; 230 modules z; max|z| composite)	K562 essential h5ad; GMT sets	results/percell_scores.npz (310385x230 + thresholds)	CPU heavy / GPU	hours	reproducible (README command)
+src/s62_tail_stageBC.py	Module 01/02: tail metrics + hidden risk (rate95/99, strength, binomial z)	percell_scores.npz; refdb conditions_meta.csv	results/tail_table.csv (1300); hidden_risk_genes.csv (71)	CPU	minutes	reproducible
+src/s63_tail_stageD.py	Module 02/03: enrichment + tail atlas + dose-response	hidden list; GMT	enrichment_hidden.csv; tail_atlas.csv; dose_response.csv	CPU	minutes	reproducible
+src/s64_h2_severe_signature.py	Module 03: severe-state signature (Cohen's d 60 pathways + corr matrix)	percell_scores.npz	severe_signature.csv; severe_pathway_corr.npy	CPU	minutes	reproducible
+src/s65_tail_cross_dataset.py	Module 04: RPE1/Norman replication	RPE1/Norman h5ad	results/rpe1_*, norman_*	CPU	hours	reproducible (arg: rpe1|norman)
+src/s67a_tail_baselines.py	Module 05/06: global-mean + kNN retrieval baselines	percell_scores; tail labels	results/s67a_baselines.npz	CPU	minutes	reproducible
+src/s67b_gnn_tail_head.py	Module 05/06: GO-graph GNN tail head + retrieval	GO graph (gene2go); LFC features	results/s67b_gnn_preds.npz	GPU recommended	hours	reproducible
+src/s68a_scgpt_tail_head.py	Module 05: scGPT static embeddings + arms	best_model.pt; vocab.json	results/s68a_scgpt_preds.npz	GPU	hours	reproducible
+src/s68b_scgpt_cond_embedding.py	Module 05: scGPT condition embeddings (key-exact loader)	best_model.pt	results/s68b_cond_preds.npz	GPU	hours	reproducible
+src/s69_adamson_validation.py	Module 04: Adamson 2016 validation	Adamson raw/harmonized	results/adamson_growth/upr_tail_table.csv	CPU	hours	reproducible
+src/s69b_adamson_scp.py	Module 04: Adamson SCP31 (gene-name complete)	D:\...\adamson2016_scp\SCP31	SCP31 tables	CPU	hours	reproducible
+src/s70_papalexi_validation.py	Module 04: Papalexi eccite-seq (dominant-guide assignment)	GSE153056_RAW.tar (untar first)	results/papalexi_tail_table.csv; papalexi_severe_d.npz	CPU	hours	reproducible (needs untar)
+src/s71_cellcycle_confound.py	Module 03: cell-cycle confound removal (G2M/E2F 2nd-order regression)	percell_scores.npz	results/hidden_risk_after_cycle_adjust.csv (57); adjusted thresholds	CPU	minutes	reproducible; 49-vs-57 needs verdict
+src/s72_gears_embedding.py	Module 05: GEARS gene embedding test	D: old-project model.pt (seed 11)	gears preds (npz in 投稿包 source_data)	CPU	minutes	reproducible (locate model.pt)
+src/s73_lingshu_embedding.py	Module 05: Lingshu ESM2 gene embeddings	data/lingshu/gene_embeddings.npz	lingshu preds (npz in 投稿包)	CPU	minutes	reproducible
+src/s74_tail_service.py	Module 09: tail profile query service (measured/knn/gnn/unavailable)	tail_atlas; gnn_deploy	product/atlas; query JSON	CPU	seconds	reproducible
+src/s75_warning_report.py	Module 08/09: sgRNA warning report (scan+map+tail)	s42 scan; GENCODE v47; tail service	15 warning reports (product/reports)	CPU	minutes	reproducible
+src/s76_ms_figures.py	Figures: fig2d enrichment + fig5 prediction	results/ tables only	figures/fig2.png, fig5_prediction.png	CPU	minutes	reproducible
+src/s78_package_submission.py	Packaging: md→HTML→PDF; assemble D: 投稿包	reports 06/07/08	投稿包 01/02/03	CPU	minutes	reproducible
+src/s79_frangieh_mosaic.py	Module 04: Frangieh Cas9 mosaic (edited vs ctrl-guide within condition)	D:\...\Perturb-CITE-Seq\ CSVs	results/frangieh_mosaic.csv; frangieh_percell.npz	CPU/GPU	hours	reproducible
+src/s80_p0_supplement.py	Module 06: cross-cell-line prediction + cycle sensitivity	p0_crossline tables	results/p0_crossline*.csv	CPU	minutes	reproducible
+src/s81_panel_driver.py	Module 08: 15-sgRNA panel driver (resumable)	literature spacer list; s75	panel15 reports	CPU	minutes	reproducible
+src/s81b_validation_table.py	Module 08: panel15 validation table	panel outputs	results/panel15_validation_table.csv	CPU	minutes	reproducible
+src/s81c_fig6_panel.py	Figures: fig6 warning panel	panel15 table	figures/fig6_warning_panel.png	CPU	minutes	reproducible
+src/s81d_panel_report.py	Module 08: panel report md	panel15 table	reports/10_sgRNA面板独立验证报告.md	CPU	minutes	reproducible
+src/s82_h5ad_external_tail.py	Module 04: generic harmonized-h5ad tail pipeline	Adamson/Dixit harmonized h5ad	adamson_*/dixit2016_tail_table.csv	CPU	hours	reproducible
+src/s83_external_gene_matrix.py	Module 04: 20-gene x 5-dataset validation matrix	per-dataset tail tables	results/external_gene_matrix.csv	CPU	minutes	reproducible
+src/s84_dataset_summary.py	Module 04: five-dataset summary	results/*.csv	results/external_datasets_summary.csv	CPU	minutes	reproducible
+src/s84b_figS1_transfer.py	Figures: figS1 external transfer scatters	external matrix	figures/figS1_external_transfer.png	CPU	minutes	reproducible
+src/s85_gwps_stageA.py	Module 04: gwps per-cell scoring (1.99M cells)	gwps h5ad (D:)	gwps percell scores (not in results/ listing)	GPU/CPU	hours	reproducible (long)
+src/s86_gwps_hidden.py	Module 04: gwps hidden risk (same criteria)	gwps scores	results/gwps_tail_table_with_ndeg.csv (7991); gwps_hidden_risk.csv (142)	CPU	minutes	reproducible
+src/s87_pprc1_deep.py	Module 03: PPRC1 deep dive (module d, volcano, GSEA, internal contrast)	percell_scores; gene sets	results/pprc1_* (6 files)	CPU	minutes	reproducible
+src/s88_pprc1_gwps.py	Module 04: PPRC1 gwps validation	pprc1 deep; gwps table	results/pprc1_gwps_module_d.csv; pprc1_gwps_validation.csv	CPU	minutes	reproducible
+src/s88b_fig1d.py	Figures: fig1d cross-screen scatter	pprc1 gwps module d	figures/fig1d_pprc1_crossscreen.png	CPU	minutes	reproducible
+src/s89_mirror_edits.py	Manuscript: mirror 06 edits to 07/08 (idempotent)	reports/*.md	reports/07/08 updated	CPU	seconds	reproducible
+src/s90_deai_discussion.py	Manuscript: de-AI discussion scaffold	reports/07	reports/07 edited	CPU	seconds	reproducible
+src/s91_fig23_composites.py	Figures: Fig2/Fig3 four-panel composites	results tables	figures/fig2.png; fig3.png	CPU	minutes	reproducible
+src/s92_drop_ref12.py	Manuscript: drop placeholder ref, renumber	reports/07	reports/07 edited	CPU	seconds	reproducible
+src/s93_build_demo_bundle.py	Product: Colab demo bundle	atlas tables + demo cases	product/demo_bundle.zip	CPU	minutes	reproducible
+src/s94_make_colab.py	Product: Colab notebook	product/atlas	product/TailRisk_Colab_Demo.ipynb	CPU	minutes	reproducible
+src/s95_fig7.py	Figures: fig7 atlas structure	product files	figures/fig7_atlas_structure.png	CPU	minutes	reproducible
+src/_md2docx.py	Utility: md→docx converter	*.md	*.docx	CPU	seconds	reproducible
+—	CellOT adjusted experiment (tail-weighted stochastic transport; manuscript Methods)	—	—	MISSING	—	script not found anywhere; must be re-implemented for Module 05 if kept
+D:\虚拟细胞\offtarget\s41-s45	Warning-tool dependency: query service, offtarget scan (s42), gene mapping (s43)	hg38_noalt.fa.gz; GENCODE v47; refdb	of-target site lists; risk lists	CPU	hours	reproducible (in separate repo folder)

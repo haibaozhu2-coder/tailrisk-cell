@@ -1,0 +1,37 @@
+asset_id	dataset	file_path	size_bytes	md5_or_sha	status	notes
+D01	Replogle2022_K562_essential	data/scperturb_gene_ReplogleWeissman2022_K562_essential.h5ad	1546729675	d8cba17576d1a8afc0f7d71b79cad0f7 (MD5, verified 2026-12-26)	verified	310,385x8,563 float32 raw UMI; obs: batch/gene/gene_id/transcript/gene_transcript/guide_id/perturbation/percent_mito/UMI_count; 2,058 perturbed genes; 10,691 NT; 48 batches; 2,273 unique guides
+D02	Replogle2022_K562_gwps	D:\虚拟细胞\尾部风险项目\data\external\gwps\ReplogleWeissman2022_K562_gwps.h5ad	8805466154	13db594f8f1d2ccb88fec44a13e414dc (MD5, verified 2026-12-26)	verified	1,989,578x8,248; 9,867 genes incl NT; guide_id present
+D03	Replogle2022_RPE1_essential	data/replogle_rpe1/replogle_rpe1_essential/perturb_processed.h5ad	2849051613	not recorded	verified-structure	162,733x5,000 processed log1p; obs: condition/control/condition_name; NO guide_id
+D04	Norman2019	data/norman/norman/perturb_processed.h5ad	2228610012	not recorded	verified-structure	91,205x5,045; layers=[counts]; 284 conditions; NO guide
+D05	Norman2019_GO	data/norman/norman/go.csv	19700177	not recorded	present	GO annotations
+D06	Dixit2016_harmonized	D:\虚拟细胞\尾部风险项目\data\external\dixit2016\DixitRegev2016.h5ad	309282071	not recorded	verified-structure	51,898x23,529; obs has guide_id/grna_lenient/moi; from scPerturb Zenodo 7041849
+D07	Adamson2016_10X010	D:\虚拟细胞\尾部风险项目\data\external\adamson2016_scp\harmonized\AdamsonWeissman2016_GSM2406681_10X010.h5ad	471286951	not recorded	verified-structure	65,337x32,738 growth panel; NO guide_id
+D08	Adamson2016_10X005	D:\虚拟细胞\尾部风险项目\data\external\adamson2016_scp\harmonized\AdamsonWeissman2016_GSM2406677_10X005.h5ad	139059637	not recorded	verified-structure	15,006x32,738 UPR panel
+D09	Adamson2016_10X001	D:\虚拟细胞\尾部风险项目\data\external\adamson2016_scp\harmonized\AdamsonWeissman2016_GSM2406675_10X001.h5ad	34557246	not recorded	verified-structure	5,768x35,635 (unused in manuscript)
+D10	Adamson2016_raw	data/external/adamson2016/GSE90546_RAW.tar	987525120	not recorded	present	original GEO tar
+D11	Adamson2016_SCP31	D:\虚拟细胞\尾部风险项目\data\external\adamson2016_scp\SCP31\	—	not recorded	present	single-cell portal files; used by s69b
+D12	Papalexi2021_raw	data/external/papalexi2021/GSE153056_RAW.tar	128317440	not recorded	present	eccite-seq K562; needs untar before s70
+D13	Frangieh2021_SCP1064	D:\虚拟细胞\尾部风险项目\Perturb-CITE-Seq\ (7.1GB) + data/external/frangieh2021/SCP1064\	~7.4e9	not recorded	present-duplicates	RNA_expression.csv.gz 3.5GB + subsets 1a/1b_alpha/1b_beta/2/3/4 + metadata (duplicates "(1)","(2)" exist); .aria2 leftovers in SCP1064/expression
+D14	scGPT_checkpoint	data/scgpt/best_model.pt + vocab.json	205385258	sha256 6cb5d451... (per manuscript)	present	perturblab/scgpt-human; static emb = encoder.embedding.weight
+D15	Lingshu_embeddings	data/lingshu/gene_embeddings.npz	—	not recorded	present	18,036x5,120 ESM2-derived (bibona/lingshu-cell)
+D16	GEARS_model	D:\虚拟细胞\旧项目正式训练 model.pt (seed=11 GO-only)	—	not recorded	to-locate	s72 reads gene_emb table 2128x64 from old project D-drive path
+D17	refdb_nDEG	D:\虚拟细胞\offtarget\refdb\conditions_meta.csv	—	not recorded	present	s62 external n_DEG source; also refdb*/ (progeny/hallmark/dorothea)
+D18	GMT_sets	via s61/s62 pathway module lists (Hallmark 50 + KEGG-medicus ~180)	—	not recorded	in-code	230 modules; gene2go_all.pkl in offtarget/
+D19	percell_scores	results/percell_scores.npz	327025343	not recorded	present	310,385 x 230 module z + composite scores + thresholds
+D20	rpe1_percell_scores	results/rpe1_percell_scores.npz	755996	not recorded	present
+D21	norman_percell_scores	results/norman_percell_scores.npz	602838	not recorded	present
+D22	frangieh_percell	results/frangieh_percell.npz	—	not recorded	present
+D23	tail_tables	results/tail_table.csv (1300) / tail_atlas.csv / rpe1_tail_table.csv / norman_tail_table.csv / papalexi_tail_table.csv / adamson_growth_tail_table.csv / adamson_upr_tail_table.csv / dixit2016_tail_table.csv / gwps_tail_table_with_ndeg.csv (7,991)	—	not recorded	present
+D24	hidden_risk_lists	results/hidden_risk_genes.csv (71) / hidden_risk_after_cycle_adjust.csv (57) / rpe1_hidden_risk_genes.csv (9) / gwps_hidden_risk.csv (142) / norman_hidden_risk_genes.csv (0)	—	not recorded	present	57 vs 49 discrepancy: see known_issues #02
+D25	severe_signature	results/severe_signature.csv + severe_pathway_corr.npy	—	not recorded	present	60 pathway Cohen's d
+D26	dose_response	results/dose_response.csv (1160)	—	not recorded	present
+D27	enrichment	results/enrichment_hidden.csv	—	not recorded	present
+D28	model_preds	results/s67a_baselines.npz / s67b_gnn_preds.npz / s68a_scgpt_preds.npz / s68b_cond_preds.npz	—	not recorded	present	gears/lingshu preds npz only in D:\...\投稿包\02_NC投稿\source_data\ (Fig5_s72/s73)
+D29	pprc1_deep	results/pprc1_*.csv x6	—	not recorded	present
+D30	panel15	results/panel15_validation_table.csv + product/reports 15 warning reports	—	not recorded	present	labels fixed from literature before prediction
+D31	external_matrix	results/external_gene_matrix.csv (20 genes x 5 datasets) / external_datasets_summary.csv / p0_crossline.csv / p0_crossline_summary.csv	—	not recorded	present
+D32	product	product/atlas + product/demo_bundle.zip + product/gnn_deploy.pt + gnn_meta.json + TailRisk_Colab_Demo.ipynb	—	not recorded	present
+D33	zenodo_v11	投稿包/03_Zenodo上传包/TailRisk_Atlas_v1.1.zip (D 盘) + zenodo_package/ v1.0 (C 盘)	386934	DOI 10.5281/zenodo.25455801	published	v1.1 = 27 tables
+D34	manuscripts	reports/06/07/08 (.md/.docx) v0.8 + 投稿包/02_NC投稿/manuscript/ (D 盘, main_manuscript.pdf/html/含图.docx)	—	not recorded	present	NC/bioRxiv dual
+D35	figures	figures/ 13 PNG + 投稿包/02_NC投稿/figures/ (D 盘)	—	not recorded	present	PNG only, no vector; source_data partial (Fig1/2/5/6/S1)
+D36	GPU_existing	GPU /root/autodl-tmp/: _incoming/tailrisk_src(s61-68), gears_p5, lingshu_audit, _incoming/offtarget(s40-45), norman/, replogle_rpe1/, scperturb K562 essential h5ad	—	not recorded	present	GPU disk 100GB, 18GB free

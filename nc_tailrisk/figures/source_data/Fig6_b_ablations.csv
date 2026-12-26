@@ -1,0 +1,6 @@
+ablation,n,spearman
+A1_random_features,1299,0.0243
+A2_top50_features,1299,0.7342
+A2_top100_features,1299,0.7333
+A2_top200_features,1299,0.7316
+A5_top20_features_poor,1299,0.7196

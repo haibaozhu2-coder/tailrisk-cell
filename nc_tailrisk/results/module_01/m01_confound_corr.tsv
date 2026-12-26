@@ -1,0 +1,8 @@
+﻿covariate,spearman_with_rate95,spearman_partial_ncells
+n_cells,0.2689,-0.1367
+median_UMI,-0.4078,-0.4193
+median_ngenes,-0.203,-0.2235
+median_pct_mito,-0.0051,-0.0077
+max_batch_frac,-0.2132,-0.0074
+median_z_gemgroup_UMI,-0.4057,-0.4174
+n_DEG,0.6733,0.6968

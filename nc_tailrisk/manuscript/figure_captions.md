@@ -1,0 +1,15 @@
+**Fig. 1** | Tail-risk framework and calibration. a, severity-score distribution of non-targeting controls (n = 10,691) versus perturbed cells, with control 95th/99th percentiles (9.43/14.13); b, cross-fit control calibration for five scoring methods (20 half-splits; nominal rates 5/2.5/1%); c, PPRC1 per-cell distribution (65.6% beyond the 95th percentile, n = 122); d, minimal detectable tail excess as a function of cell count (80% power; 2.25× at n = 100).
+
+**Fig. 2** | Mean–tail decoupling and the hidden-risk atlas. a, pseudobulk n_DEG versus tail rate95 for 1,299 perturbations (hidden quadrant: n_DEG ≤ 100, rate ≥ 10%); b, n_DEG/cell-matched pairs (64/71; paired excess +0.087, Wilcoxon P = 3.5 × 10⁻¹²); c, top-12 hidden-risk genes with beta-binomial 95% CIs; d, FDR-corrected enrichment (six sets, all SAC/kinetochore/COPI).
+
+**Fig. 3** | Independent biological validation. a, severe-state signature (top-10 pathway Cohen's d, severe vs non-severe cells); b, cycle adjustment: adjusted vs unadjusted signatures (r = 0.84; 49/71 survive; 57-gene adjusted list); c, TF-activity differences between hidden-risk and remaining conditions (independent reference-library source; top-12 FDR-significant TFs, MXI1 leading); d, adverse-state profiles (severe vs non-severe, seven damage classes) for the top-20 hidden-risk genes.
+
+**Fig. 4** | Cross-dataset replication and context dependence. a, tail-heavy condition counts across seven datasets (own controls/thresholds each); b, gene-level transfer K562 essential × K562 gwps (r = 0.66, n = 1,297); c, K562 × RPE1 (r = 0.38; 0.47 at n ≥ 140); d, random-effects meta-analysis: top-8 cross-dataset consistent genes (SPC25, NDC80 complex, I² = 0).
+
+**Fig. 5** | Virtual-cell fair comparison and the LFC bridge. a, unified 20-arm comparison (held-out Spearman, 95% CIs); b, ΔSpearman versus kNN retrieval for LFC-based arms (pretrained hybrids add no increment; CIs include zero); c, signature substitution (measured vs GEARS-predicted vs trivial signatures, n = 82; task-D gap); d, gene-prior arms: GO structure (0.40) versus pretrained embeddings (≤ 0.26) versus random (−0.03).
+
+**Fig. 6** | Retrieval validation. a, four-level independent validation (L0 same cells 0.73; L1 split cells 0.60; L3 batches 0.70; L4 K562→RPE1 0.43); b, ablations (random features, feature counts); c, calibration (predicted vs observed bins); d, the transfer boundary: cross-line transfer works, independent-guide transfer does not (L2 r = −0.03, n = 102).
+
+**Fig. 7** | Guide-level heterogeneity. a, guide coverage (2,273 guides; median 1 per gene); b, variance decomposition: between-guide mean square equals between-gene (ICC = 0, 38 multi-guide genes); c, within-gene guide-pair tail-rate differences (top-12); d, guide knockdown depth versus tail rate (r = −0.17).
+
+**Fig. 8** | Incremental functional risk value and evidence grading. a, M1–M4 feature-ladder AUROCs for three independent phenotypes; b, ΔAUROC (M4 vs M2) 95% CIs — significant for the apoptosis/stress phenotype; c, evidence tiers in the 1,299-gene risk atlas (STRONG 372 / MODERATE 118 / WEAK 809); d, example graded reports (PPRC1 E1+E2; NDC80 E1; BCAR1 E1).

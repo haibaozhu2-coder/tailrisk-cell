@@ -1,0 +1,6 @@
+level,n,spearman,spearman_label
+L0_same_cells,1299,0.7266,0.5961
+L1_split_cells,1299,0.5961,0.7266
+L2_independent_guide,102,-0.0257,
+L3_independent_batch,1200,0.7027,
+L4_K562_to_RPE1,239,0.4303,

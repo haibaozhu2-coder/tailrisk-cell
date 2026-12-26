@@ -1,0 +1,104 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TailRisk Report",
+  "type": "object",
+  "required": [
+    "input",
+    "risk_profile",
+    "evidence",
+    "boundaries"
+  ],
+  "properties": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "query_type": {
+          "enum": [
+            "sgRNA",
+            "gene"
+          ]
+        },
+        "spacer": {
+          "type": "string"
+        },
+        "gene": {
+          "type": "string"
+        }
+      }
+    },
+    "risk_profile": {
+      "type": "object",
+      "properties": {
+        "mean_nDEG": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "tail_rate95": {
+          "type": "number"
+        },
+        "tail_rate95_CI95": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "ES": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "burden_B": {
+          "type": "number"
+        },
+        "adverse_classes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "grade": {
+          "enum": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E0"
+          ]
+        },
+        "tier": {
+          "enum": [
+            "STRONG",
+            "MODERATE",
+            "WEAK"
+          ]
+        },
+        "support": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "boundaries": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "boundary_constants": [
+    "E0 does not imply safety.",
+    "CRISPRi is not equivalent to Cas9 off-target cleavage.",
+    "Predicted scores are not damage probabilities or clinical thresholds.",
+    "Multiple potential sites: joint effects and dependence are not modeled."
+  ]
+}

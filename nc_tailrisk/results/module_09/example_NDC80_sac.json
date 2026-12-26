@@ -1,0 +1,32 @@
+{
+  "input": {
+    "query_type": "gene",
+    "gene": "NDC80"
+  },
+  "risk_profile": {
+    "mean_nDEG": 72,
+    "tail_rate95": 0.23832,
+    "tail_rate95_CI95": [
+      0.185,
+      0.29866
+    ],
+    "ES": "see atlas",
+    "burden_B": "see atlas",
+    "adverse_classes": [
+      "mitochondria"
+    ]
+  },
+  "evidence": {
+    "grade": "E1+E2",
+    "tier": "STRONG",
+    "support": [
+      "K562 gwps independent-screen replication (meta z=3.0)"
+    ]
+  },
+  "boundaries": [
+    "E0 does not imply safety.",
+    "CRISPRi is not equivalent to Cas9 off-target cleavage.",
+    "Predicted scores are not damage probabilities or clinical thresholds.",
+    "Multiple potential sites: joint effects and dependence are not modeled."
+  ]
+}

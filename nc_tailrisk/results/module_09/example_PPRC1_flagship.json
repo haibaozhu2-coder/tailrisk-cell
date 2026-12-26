@@ -1,0 +1,32 @@
+{
+  "input": {
+    "query_type": "gene",
+    "gene": "PPRC1"
+  },
+  "risk_profile": {
+    "mean_nDEG": 97,
+    "tail_rate95": 0.65574,
+    "tail_rate95_CI95": [
+      0.56856,
+      0.73562
+    ],
+    "ES": "see atlas",
+    "burden_B": "see atlas",
+    "adverse_classes": [
+      "isr"
+    ]
+  },
+  "evidence": {
+    "grade": "E1+E2",
+    "tier": "STRONG",
+    "support": [
+      "K562 gwps independent-screen replication (meta z=17.2)"
+    ]
+  },
+  "boundaries": [
+    "E0 does not imply safety.",
+    "CRISPRi is not equivalent to Cas9 off-target cleavage.",
+    "Predicted scores are not damage probabilities or clinical thresholds.",
+    "Multiple potential sites: joint effects and dependence are not modeled."
+  ]
+}

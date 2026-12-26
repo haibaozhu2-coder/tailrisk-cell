@@ -1,0 +1,28 @@
+issue_id	severity	module	description	evidence	fix_or_decision
+K01	RESOLVED	00	周期校正 49 vs 57 = 两个不同口径，非冲突：s71 复跑打印"周期调整后隐藏风险基因 57；与原始 71 清单重叠 49（幸存率 69%）"——57=调整后新清单（49 幸存+8 新晋），49/71=幸存率	GPU 冒烟 2026-12-26：s71 重跑输出与发布表 hidden_risk_after_cycle_adjust.csv 57 行逐行一致；调整阈值 3.128/7.226、签名 r=0.842 均与手稿一致	hand稿修订：把 57 个新清单与 49/71 幸存率两个数字都写明（现只写了幸存率）；Module 03 重做富集时以 57 清单为 S2
+K02	RESOLVED	00	"1,300 可分析扰动"实为 1,299 扰动基因 + 1 行 non-targeting 对照行：s62 只跳过字面 "ctrl"，而 h5ad 对照标签是 "non-targeting"（10,691 细胞）→ 对照行混入 tail_table（第 882 行，rate95=0.05, n_DEG=0, power_tier=main）	GPU npz 计数：2,058 条件（2,057 基因+non-targeting），≥100 细胞=1,300 含对照行 / 1,299 纯基因；本地 tail_table 第 882 行=non-targeting	hand稿修订："Of 1,300 perturbations with ≥100 cells"→1,299 perturbations（或注明含对照行）；富集背景 1,300→1,299 并重算 p；s62 后续版本跳过所有 ctrl-like 标签
+K03	high	04	Fig5_s72/s73（GEARS/Lingshu 预测 npz）只存在于 D 盘投稿包 source_data，未同步回 results/；其生成脚本 s72/s73 在，可重生成	results/ 无 gears/lingshu preds; 投稿包/02_NC投稿/source_data/ 有	Module 05 重跑 s72/s73 生成正式 npz 落盘 results/ 并同步 source_data
+K04	RESOLVED	05	"Adjusted CellOT experiment" 无脚本且旧数字（0.56/0.10）不可复现——2026-12-26 裁决：从 v1.0 手稿删除该句（不可复现的数字不得入稿，Master Prompt 不伪造原则）；分布输出模型的尾部计算（5.5 实验）作为未来新工作，若重实现须以新协议+新数字+新脚本呈现	v1.0 手稿已删；本 tsv 留档	未来工作条目（可选，不阻塞投稿）
+K05	RESOLVED	00	GitHub 公开仓库（haibaozhu2-coder/tailrisk-cell，main 分支）经核查早已含全部 s61–s95 与 v1.1 表（根仓库 43 src/37 results 全 tracked，Dec 21 已推）；"滞后"的是 .gitignore 排除的 github_repo/ 侧仓副本（master，无 remote，属早期打包尝试，不影响公开仓库）。2026-12-26 已补推 .gitignore 排除 nc_tailrisk/ 的提交（0d4e8bc），本地与远端 main 完全同步	git ls-files + ls-remote 核查；push aef075c..0d4e8bc 成功	side 仓 github_repo/ 可归档或忽略；无进一步动作
+K06	medium	01	评分方法单一：仅 max|z|；Master Prompt 要求 5 种评分并行比较（Tail95/97.5/99、ES、B、robust MV distance、latent distance、adverse-state score）	report 01 方法表: 主指标 = max|z|	Module 01 实现方法矩阵 scoring_method_comparison.tsv
+K07	medium	01	统计严谨性缺口：无 beta-binomial CI、无负伪扰动、无经验零分布、无 BH-FDR、无下采样匹配、无效力分析	report 01 §五.1 自认单条件功效噪声大; 判据仅二项 z≥2	Module 01 补 uncertainty 全套（tailrisk_uncertainty.tsv）
+K08	medium	01	逐批次标准化稳健性未做（report 01 §五.3 自列）	48 批、每批 ~220 NT	Module 01 qc_confounding 子任务
+K09	medium	02	均值尾部解耦缺少：匹配基因对、条件尾部残差、隐藏风险稳定性/阈值敏感性、MDE	report 01/02 未含	Module 02 全量补齐
+K10	medium	03	富集用原始 p（无 FDR）、无 leave-one-pathway-family-out、无发现/验证基因集拆分、无 TF 活性验证	report 01 表 3.2 原始 p; s63	Module 03 补齐并复核 SAC 富集
+K11	medium	05	模型公平比较缺任务 A–D 显式区分与公平基线（Ridge/MLP/GO features/random embedding/基础基因表达）; 跨任务比较已被禁止但旧报告曾直接对比	report 02/03 表; Master Prompt §09 明确四任务	Module 05 按 5.1–5.8 重建实验矩阵
+K12	high	05	预训练重叠/泄漏审计（实验 5.8）完全未做：scGPT-human 预训练语料是否包含 Replogle 2022 K562 待查	无任何记录	Module 05 文献级审计 + 嵌入阳性对照（5.6）
+K13	medium	06	检索验证缺少 Level 1（独立细胞拆分）/ Level 2（独立 guide）/ Level 3（独立批次/实验室）正式四层; 消融与校准缺	仅 s80 跨细胞系 + s67a kNN	Module 06 重建四层 + 消融 + 不确定性/校准
+K14	high	07	Guide 层分析完全缺失（guide_id 在 K562/gwps/Dixit 可用; 2,273 guide; 中位 1/基因）	obs 列实检	Module 07 全新模块; 先建 guide_manifest 统计多 guide 基因可行域
+K15	medium	08	增量价值无 M1–M4 阶梯与 ΔAUROC 配对检验; 独立表型标签（DepMap 等）未接入	panel15 为定性分层	Module 08 接入公共表型 + 配对 bootstrap
+K16	medium	09	证据分级 L1–L4（服务）≠ E0–E4（报告）; risk_atlas.tsv 未建; 多潜在位点联合效应未声明	s74 分级为 L1–L4	Module 09 重构五级证据 + schema + 示例
+K17	high	fig	图件仅 PNG（无 PDF/SVG 矢量）; source data 仅 Fig1/2/5/6/S1; 8 主图结构需重组	figures/ 13 PNG; 投稿包 source_data 6 项	Module 01–09 后统一重绘（PDF/SVG+PNG+source data 全 panel）
+K18	medium	00	D 盘为不完整镜像（src 缺 s69–s95、无 git），曾险些误判可重复性缺口; 大文件与投稿包在 D 盘、代码在 C 盘，两处分离有漂移风险	D:\...\尾部风险项目\src 仅 s61–s68	统一 canonical 声明（本审计已做）; 后续产物一律落 nc_tailrisk/ 与 git
+K19	pending_user	00	投稿包/02_NC投稿 下的花括号空目录 "{manuscript,figures,...}"（shell 展开失败产物）与 Frangieh SCP1064/expression 下 2 个 .aria2 残件待删——auto 模式按"不删除覆盖"规则拦截，需用户点名授权; Perturb-CITE-Seq 重复下载件（(1)/(2) 副本）同样保留待用户处置	清理尝试被安全拦截（2026-12-26）	用户确认后删除：D:\虚拟细胞\尾部风险项目\投稿包\02_NC投稿\{manuscript,figures,supplementary,source_data,compliance}（空目录）+ data\external\frangieh2021\SCP1064\expression\*.aria2
+K20	low	04	Norman 覆盖不足（103 条件、0 隐藏风险）——手稿已如实报告，勿升级为否定证据	results/norman_hidden_risk_genes.csv 71 bytes	Module 04 维持"不可判定"标注
+K21	medium	04	Papalexi 扰动分配口径 = "per-cell dominant guide count"（无 UMI 阈值/二分配件），需复现并报告映射质量	手稿 Methods; s70 docstring	Module 04 记录映射质量与敏感性
+K22	low	00	本地 numpy 2.4.6/anndata 0.12 vs GPU 2.2.6/0.11——跨环境复跑有行为漂移风险; requirements.txt 无版本钉定	环境实检	nc_tailrisk/config/ 锁环境文件（pip freeze + conda env export）
+K23	medium	00	GPU 数据盘 18GB 空闲（100GB 的 83% 已用）; 若 Module 05 需 Lingshu 微调（85M 权重+数据）可能不足	gpu df -h	Module 05 前评估磁盘; 按需挂载数据盘或清理
+K24	low	05	原稿 AUROC 数字（KNN 0.90/GNN 0.95/GEARS 0.54/scGPT 0.65/0.49/Lingshu 0.68）为待复核值，非验收目标——手稿与 Master Prompt 一致，但 report 02/03 的 AUROC 口径（0.904/0.950 等）与之有出入（隐藏风险 AUROC≥10% vs 全文口径）	report 02/03 vs 07 稿	Module 05 统一指标定义后重新计算，旧表只作参考
+K25	low	01	Tail95 与 Tail99 阈值的对照校准已自洽（9.434/14.125 → 5%/1% 超阈率）; 但 Tail97.5 未定义	report 01 §二	Module 01 定义 Tail97.5 并纳入敏感性
+K26	medium	00	手稿作者贡献段落（99_暂停状态.md）声称已写 CRediT，但 14_NC提交清单 §二 仍标 "Author contributions: 仍为占位"——两处状态不一，须以 07 稿实际内容为准	99_暂停状态 vs 14_NC提交清单	Module 09 定稿时以手稿实际段落为准统一
+K27	low	00	severe_signature.csv 复跑与发布版存在并列 |d| 行的排序置换（Windows vs Linux float tie-break），内容完全一致（61 行、行集合相同、数值相同）	GPU 冒烟：diff 仅第 8-9 行 SCRAPIE/VGCC_CA2 两行互换，两行数值均为 -1.04/-1.737/-0.163	s64 输出排序改为 (|d|, pathway 名) 二级键保证跨平台确定性；手稿数字不受影响K28	high	00	手稿 Methods 称 "230 Hallmark/KEGG modules"，实际评分为 **305 个通路集**（49 Hallmark + 256 KEGG-medicus，≥10 数据基因过滤后）——npz P 形状 (310385, 305) 实测；报告 01 的"230 集合"同误；GWPS/外部数据集同管线因此同为 305	GPU 冒烟：load_gmts 输出 305；npz path_names=305；本地 GMT=50+619 集合	手稿 Methods 与所有"230"表述改为 305（49+256）；Module 01/03/04 文档统一口径

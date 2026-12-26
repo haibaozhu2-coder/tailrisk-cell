@@ -1,0 +1,172 @@
+# ============================================================
+# analysis_plan.yaml — 锁定分析计划（Locked Analysis Plan）
+# 项目：nc_tailrisk（TailRisk-Cell → Nature Communications 重构）
+# 锁定日期：2026-12-26（Module 00 审计产物）
+# 原则：先锁定终点与统计方法，再做正式验证；探索性分析不得冒充预注册；
+#       阴性结果保留；不事后调参追阳性。
+# ============================================================
+
+meta:
+  project: nc_tailrisk
+  predecessor: TailRisk-Cell (src s61-s95, v0.8 manuscript)
+  target_journal: Nature Communications
+  mode: AUTO  # 先审计 -> 小规模测试 -> 再全量
+  audit_date: 2026-12-26
+  canonical_code_root: "C:\\Users\\祝海宝\\Desktop\\vscode\\虚拟细胞\\尾部风险项目"
+  canonical_data_roots:
+    - "C:\\Users\\祝海宝\\Desktop\\vscode\\虚拟细胞\\尾部风险项目\\data"
+    - "D:\\虚拟细胞\\尾部风险项目\\data"
+    - "D:\\虚拟细胞\\尾部风险项目\\Perturb-CITE-Seq"
+    - "D:\\虚拟细胞\\offtarget"
+  gpu:
+    ssh: "ssh -p 43253 root@connect.westd.seetacloud.com"
+    conda_env: vcell
+    python: "/root/miniconda3/envs/vcell/bin/python"
+    gpu: "RTX 5090 32GB"
+    disk_free_gb: 18
+  local_python: "C:\\Users\\祝海宝\\AppData\\Local\\Programs\\Python\\Python311\\python.exe (3.11.9)"
+
+# ---------- 科学假说（H1-H4，映射 Master Prompt §01） ----------
+hypotheses:
+  H1: "平均响应较弱的扰动仍可产生显著增加的尾部异常"
+  H2: "尾部异常具有独立生物学支持"
+  H3: "实测扰动特征包含可迁移的尾部风险信息"
+  H4: "尾部指标在序列风险及平均功能风险之外具有增量价值"
+
+# ---------- 锁定终点（主要/次要） ----------
+endpoints:
+  primary:
+    P1: # H1
+      name: hidden_risk_existence
+      definition: "n_DEG<=100 且 tail_rate95 >= 2x 对照率 且 binomial z>=2 且 BH-FDR<0.1 且 beta-binomial 95%CI 下限 > 对照率"
+      metric: "隐藏风险基因数；富集 p（Fisher, one-sided, BH-FDR）"
+      pre_specified_range: "尾部率 2%-15% 为探索性范围（结合背景率与效力），不预设"
+    P2: # H2
+      name: severe_signature_independent_support
+      definition: "严重状态签名（pathway Cohen's d）在 leave-one-pathway-family-out 与发现/验证拆分中保持方向与显著；SAC/动粒富集经 FDR"
+      metric: "签名迁移相关（r, 95%CI）；富集 OR + FDR"
+    P3: # H3
+      name: retrieval_transferability
+      definition: "5 折基因划分（seed 42）下，检索型预测器（kNN 及 GNN+检索）显著优于全局均值基线与 95% 配对 bootstrap CI 不跨 0"
+      metric: "held-out Spearman / hidden-risk AUROC / AUPRC / RMSE（全部带 95%CI）"
+      acceptance: "AUROC 显著 >0.5 且 > 全局均值基线；不预设 AUROC>=0.9（0.90/0.95 为待复核旧值）"
+    P4: # H4
+      name: incremental_value_over_sequence_and_mean
+      definition: "M4（序列+均值+尾部）vs M2（序列+均值）的 ΔAUROC/ΔAUPRC 配对检验（5 折配对 bootstrap, 95%CI 下限 >0 判增量）；独立公共表型标签（DepMap fitness 等），标签不得含 tail score 本身"
+      metric: "ΔAUROC, ΔAUPRC, precision/recall@K, NRI, 校准"
+  secondary:
+    S1: "跨数据集复现（现象/基因/通路/状态四层；基因层限定共同可检测基因；低效力标不可判定）"
+    S2: "guide 层方差与同基因 guide 一致性（限 K562 ess/gwps/Dixit；无 guide 身份的数据集定位 gene-level reference）"
+    S3: "剂量-反应（|self-KD| vs tail rate, Spearman + CI）与敲低效率/细胞数匹配分析"
+    S4: "周期条件化与批次标准化稳健性（报告总响应/技术校正/周期条件化三轨）"
+    S5: "模型公平比较（任务 A-D 四象限，禁止跨任务归因模型能力）"
+    S6: "证据分级 E0-E4 风险报告（E0 != 安全；CRISPRi != Cas9；预测分 != 损伤概率）"
+
+# ---------- 统计方法与规范 ----------
+statistics:
+  thresholds:
+    control_percentiles: [95, 97.5, 99]
+    tail_rate: "fraction of cells with S > control-percentile threshold"
+    tail_strength_ES: "mean excess score of tail cells beyond threshold; 无超阈细胞时 B=0 且 ES=不可估计"
+    burden_B: "T x ES"
+  uncertainty:
+    - "beta-binomial 95% CI（Jeffreys prior）per condition"
+    - "guide/replicate-level bootstrap（1000 resamples）"
+    - "empirical null：阴性伪扰动（从 NT 对照抽样同细胞数扰动，1000 次）得每条件 z 的经验分布"
+    - "multiple testing: BH-FDR at 0.1"
+    - "power analysis: per-condition 最小可检测尾部率（对照率 5% 基准、80% power、alpha 0.05）"
+    - "sample-size-matched downsampling for cross-group comparisons"
+  decoupling:
+    - "Spearman + 非线性关联（局部加权/分位数回归）"
+    - "mean-matched gene pairs（n_DEG 与 n_cells 双匹配，caliper 0.1 SD）"
+    - "conditional tail residuals（尾部率 ~ n_DEG 回归残差）"
+    - "threshold sensitivity: rate95/97.5/99 x 阈值扫描"
+    - "hidden-risk 稳定性：bootstrap 重采样基因集 Jaccard"
+  enrichment:
+    - "Fisher exact one-sided + BH-FDR；背景 = 1,300 可分析条件"
+    - "leave-one-pathway-family-out（Hallmark/KEGG 家族轮流留出）"
+    - "discovery/validation gene-set split（发现:验证 = 2:1 随机，seed 42，100 次）"
+  replication:
+    - "效应量 meta-analysis（random-effects, DerSimonian-Laird）；I^2 异质性；leave-one-dataset-out"
+    - "基因层复现限共同可检测基因；n<30 条件排除（已执行口径）"
+  model_eval:
+    splits: "5-fold gene split, seed 42（全体模块统一）；嵌套调参仅在训练折；gene-family/pathway holdout + independent-dataset holdout 各一次"
+    metrics: ["AUROC","AUPRC","Spearman","Pearson","MAE","RMSE","tail-rate bias","precision/recall@K (K=10/25)","calibration (slope/intercept)","95% CI"]
+    distribution_models: "Wasserstein 与 expected-shortfall error（仅对支持分布输出的模型）"
+    baselines: ["global tail mean","random embedding","basic gene expression (mean logCPM)","GO features (term overlap)","Ridge","MLP","kNN retrieval","GNN+retrieval"]
+    pretrained: ["GEARS embeddings","scGPT static","scGPT condition","Lingshu-Cell ESM2 embeddings"]
+    tasks:
+      A: "measured single-cell direct scoring（参考而非预测）"
+      B: "independent measured mean response -> tail inference"
+      C: "gene-prior-only prediction for unmeasured perturbations"
+      D: "model-predicted expression response -> tail inference"
+    prohibition: "跨任务性能不得直接比较并归因模型能力；所有特征选择与标准化在训练折拟合；模型不支持分布输出时明确限制"
+    equivalence: "预设最小有意义效应（Spearman 0.1 / ΔAUROC 0.03），必要时等效性检验；P>0.05 != 无信息"
+  guide_level:
+    scope: "guide_id 可用数据集（K562 ess/gwps/Dixit）"
+    covariates: ["knockdown efficiency (self-KD)","n_cells","batch","guide UMI"]
+    attribution_rule: "guide 差异/相关性不得直接归因脱靶；区分 on-target/potential off-target/technical；缺 guide 身份时定位 gene-level functional reference"
+  incremental:
+    models: ["M1 sequence risk","M2 sequence+mean functional risk","M3 sequence+tail risk","M4 sequence+mean+tail"]
+    primary_comparison: "M4 vs M2（统一数据划分、模型复杂度、验证流程）"
+    external_labels: "independent public fitness/proliferation/viability/apoptosis-related phenotypes (e.g. DepMap Chronos); independent protein phenotypes where available; published functional off-target evidence"
+    prohibition: "tail score 本身不得作为独立标签；无实际 sgRNA 安全性标签时仅主张潜在功能后果参考价值"
+
+# ---------- 数据划分锁定 ----------
+splits_locked:
+  cv: "5-fold gene split, seed 42"
+  label_universe: "1,296 signature-covered conditions (rate95 labels)"
+  holdout_family: "GO-graph test-test edges removed (inductive folds)"
+  holdout_dataset: "leave-one-dataset-out（K562 ess 训练 -> RPE1/Adamson/Papalexi 外验）"
+  discovery_validation: "gene-set split 2:1, seed 42"
+  embedding_positive_control: "同嵌入空间功能近邻 vs 随机对判别（AUROC）"
+
+# ---------- 验证标准（Gates） ----------
+gates:
+  gate0: # 审计复现（本轮已基本完成，收尾项）
+    - "K01/K02 数字冲突裁决（复现 s71 与 s62 口径）"
+    - "s61-s68 冒烟复现（抽样断言关键数字）"
+    - "github_repo 补推 s79-s95 与 v1.1 表"
+    - "环境锁定文件（pip freeze / conda env export）"
+  gate1: # 评分校准
+    - "五种评分方法矩阵完成；阈值对照自洽（95/97.5/99 -> 5%/2.5%/1%）"
+    - "阴性伪扰动经验零分布与 BH-FDR 上线；beta-binomial CI 全表"
+  gate2: # 均值尾部解耦
+    - "匹配基因对与条件残差完成；隐藏风险稳定性报告；MDE 报告"
+  gate3: # 独立生物学证据
+    - "LOFO + 发现/验证拆分 + TF 活性完成；FDR 富集替换原始 p"
+  gate4: # 跨数据集验证
+    - "meta-analysis + 异质性 + leave-one-dataset-out 完成；Papalexi 映射质量报告"
+  gate5: # 公平模型比较
+    - "任务 A-D 四象限矩阵完成；全部基线落地；5.3/5.5/5.7/5.8 执行；CellOT 缺口裁决（重实现或撤除）"
+  gate6: # 独立检索验证
+    - "Level 1-4 四层验证 + 消融 + 校准 + 适用域完成"
+  gate7: # guide 证据
+    - "guide_manifest + 同基因 guide 比较完成；无法可靠恢复则显式降级 gene-level 并记录"
+  gate8: # 增量价值
+    - "M1-M4 阶梯 + ΔAUROC 配对检验 + 独立标签完成"
+  gate9: # 结论/图件/source data 审计
+    - "全部结论、图件（PDF/SVG+PNG）、source data 逐 panel 审计；文献全量核验"
+
+# ---------- 输出契约（Module 01-09 全部落 nc_tailrisk/） ----------
+outputs_contract:
+  module_00: "audit_report.md, data_manifest.tsv, code_manifest.tsv, reproducibility_report.md, known_issues.tsv, analysis_dependency_graph.md（audit/ 与 data_manifest/）"
+  module_01: "tailrisk_atlas.tsv, tailrisk_uncertainty.tsv, control_calibration.tsv, threshold_sensitivity.tsv, scoring_method_comparison.tsv, qc_confounding_report.md"
+  module_02: "hidden_risk_genes.tsv, matched_gene_pairs.tsv, mean_tail_association.tsv, hidden_risk_stability.tsv, mean_tail_report.md"
+  module_03: "adverse_state_atlas.tsv, pathway_enrichment.tsv, independent_validation.tsv, mechanism_report.md"
+  module_04: "dataset_summary.tsv, replication_gene_level.tsv, replication_pathway_level.tsv, cross_dataset_effect_sizes.tsv, heterogeneity_report.md"
+  module_05: "model_comparison.tsv, input_information_audit.tsv, embedding_positive_controls.tsv, signature_substitution.tsv, distribution_evaluation.tsv, negative_result_statistics.tsv, virtual_cell_model_report.md"
+  module_06: "retrieval_validation.tsv, cross_guide_prediction.tsv, cross_dataset_prediction.tsv, ablation_results.tsv, prediction_uncertainty.tsv, retrieval_report.md"
+  module_07: "guide_manifest.tsv, guide_tailrisk.tsv, within_gene_guide_comparison.tsv, guide_risk_association.tsv, guide_level_report.md"
+  module_08: "external_validation_manifest.tsv, incremental_value.tsv, risk_reclassification.tsv, external_validation_report.md"
+  module_09: "risk_atlas.tsv, risk_report_schema.json, example_risk_reports/, evidence_grading_report.md"
+  final: "01_project_audit.md ... 10_nc_submission_readiness.md（reports/）；图件 figures/main+supplementary+source_data；手稿 manuscript/"
+
+# ---------- 执行规则 ----------
+execution_rules:
+  raw_data: "只读引用；不删除覆盖；原始矩阵优先稀疏/分块/缓存"
+  computation: "全部重计算走 GPU（vcell env）；本地仅传输+SSH 调度+轻量文件操作"
+  long_runs: "长时计算（>1h GPU）逐模块经用户明示启动；先小规模测试（抽样细胞/基因子集）再全量"
+  logging: "软件版本、随机种子、参数、数据来源、校验值、日志、失败实验全记录（nc_tailrisk/logs/）"
+  integrity: "不得伪造数据/显著性/文献/图件；不得删除阴性结果；不得为投稿改变锁定终点"
+  new_dependencies: "新增依赖使用隔离环境（conda env 或 venv），先审后装；不使用 sudo"

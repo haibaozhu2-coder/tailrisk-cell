@@ -1,0 +1,30 @@
+{
+  "input": {
+    "query_type": "gene",
+    "gene": "BCAR1"
+  },
+  "risk_profile": {
+    "mean_nDEG": 0,
+    "tail_rate95": 0.04472,
+    "tail_rate95_CI95": [
+      0.02399,
+      0.07605
+    ],
+    "ES": "see atlas",
+    "burden_B": "see atlas",
+    "adverse_classes": [
+      ""
+    ]
+  },
+  "evidence": {
+    "grade": "E1",
+    "tier": "MODERATE",
+    "support": []
+  },
+  "boundaries": [
+    "E0 does not imply safety.",
+    "CRISPRi is not equivalent to Cas9 off-target cleavage.",
+    "Predicted scores are not damage probabilities or clinical thresholds.",
+    "Multiple potential sites: joint effects and dependence are not modeled."
+  ]
+}

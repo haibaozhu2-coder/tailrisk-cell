@@ -1,0 +1,7 @@
+﻿comparison,n_common,spearman,n>=140,spearman_hi
+K562_x_RPE1,239,0.383,175,0.469
+K562_x_Norman2019,4,,0,
+K562_x_Papalexi2021,3,,0,
+K562_x_Adamson2016_growth,0,,0,
+K562_x_Dixit2016,1,,0,
+K562_x_K562_gwps,1297,0.66,856,0.709

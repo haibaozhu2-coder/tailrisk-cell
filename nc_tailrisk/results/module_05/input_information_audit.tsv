@@ -1,0 +1,20 @@
+﻿arm,input,task,note
+global_mean,none,C,label prior only
+kNN_retrieval,measured LFC signatures + retrieval,B,measured mean response of train genes
+GNN+retrieval,measured LFC + GO graph + retrieval,B,measured mean + gene-set structure
+scGPT嵌入,pretrained static gene embedding,C,gene-prior only
+scGPT嵌入+检索,pretrained embedding + retrieval,B+C,gene prior + measured neighbors
+条件嵌入,pretrained condition embedding,C,gene-prior only
+条件嵌入+检索,condition embedding + retrieval,B+C,
+条件嵌入+LFC+检索,condition + LFC + retrieval,B+C,
+GEARS嵌入,GEARS trained embedding,C,gene-prior only
+GEARS嵌入+检索,GEARS + retrieval,B+C,
+GEARS+LFC+检索,GEARS + LFC + retrieval,B+C,
+Lingshu嵌入,Lingshu ESM2 embedding,C,gene-prior only
+Lingshu嵌入+检索,Lingshu + retrieval,B+C,
+Lingshu+LFC+检索,Lingshu + LFC + retrieval,B+C,
+GO_knn,GO term features + retrieval,C,gene-set structure only
+random_knn,random embedding + retrieval,C,null: no information
+Ridge,measured LFC signatures,B,linear on measured mean
+MLP,measured LFC signatures,B,nonlinear on measured mean
+expr_ridge,gene mean expression,C,expression level only

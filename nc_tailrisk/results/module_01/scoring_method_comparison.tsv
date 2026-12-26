@@ -1,0 +1,11 @@
+﻿method_A,method_B,spearman_T95,top100_overlap,hidden_overlap,hidden_A,hidden_B
+maxz,topk,0.9645,81,56,71,75
+maxz,robust,0.7749,46,33,71,51
+maxz,latent,0.8571,54,43,71,66
+maxz,adverse,0.7911,46,31,71,57
+topk,robust,0.8658,62,35,75,51
+topk,latent,0.9315,69,53,75,66
+topk,adverse,0.8693,59,38,75,57
+robust,latent,0.9254,79,41,51,66
+robust,adverse,0.8737,68,27,51,57
+latent,adverse,0.8929,69,39,66,57

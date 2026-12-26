@@ -23,5 +23,8 @@ _smoke*
 github_repo/
 zenodo_package/
 
-# nc_tailrisk 工作区（NC 重构分析，最终交付物另行择选入库）
-nc_tailrisk/
+# nc_tailrisk 工作区：发布内容入仓库，运行中间物排除
+nc_tailrisk/logs/
+nc_tailrisk/workflows/
+nc_tailrisk/results/module_00/
+nc_tailrisk/scripts/R/

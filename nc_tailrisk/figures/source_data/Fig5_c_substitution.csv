@@ -1,0 +1,4 @@
+feature_source,n,Spearman,RMSE,AUROC
+A_measured_LFC,82,0.592,0.1421,0.793
+B_gears_predLFC,82,0.171,0.1414,0.582
+C_trivial_mean,82,-0.046,0.1696,0.5
